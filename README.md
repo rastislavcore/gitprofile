@@ -337,6 +337,7 @@ Set `donation.embed` to `'github'`, `'fediverse'`, or `'none'`. If you omit `don
 - **GitHub:** uses `github.username` for the sponsors card iframe.
 - **Fediverse (Misskey):** set `social.fediverse` to your handle (`@user@instance`) so the **hostname** is parsed for the embed. Set `donation.misskeyUserId` to your **numeric user id** from that Misskey instance (not your username). The page loads `https://<host>/embed.js` once and renders the timeline iframe with a unique `data-misskey-embed-id` (generated at runtime).
 - **Misskey iframe theme:** set `donation.embedColorScheme` to `'light'` or `'dark'` to force that color scheme on the iframe, or `'auto'` so the browser may choose (maps to the CSS `color-scheme` property).
+- **CorePort booster:** set `donation.booster.coreid` to a valid Core ID to show a Boost button after the public key. `currencies` accepts a comma-separated string or an array and defaults to `usd`; `name` and `description` set the link's `name` and `desc` parameters. The button opens CorePort in a new tab.
 
 ```ts
 // gitprofile.config.ts
@@ -350,6 +351,12 @@ const CONFIG = {
     embed: 'fediverse',
     misskeyUserId: 'xxxxxxxx',
     embedColorScheme: 'dark', // 'light' | 'dark' | 'auto'
+    booster: {
+      coreid: 'CB69082B2C09F1835583DE35AADEEF70C4E1350AB04B',
+      currencies: ['usd', 'eur'], // optional
+      name: 'Your name', // optional; defaults to the profile name
+      description: 'Donation', // optional
+    },
   },
 };
 ```

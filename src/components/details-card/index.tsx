@@ -55,6 +55,7 @@ export const ListItem = ({
 }) => {
   const mailtoRegex = /^mailto:([^?]+)\?(?:[^=]+=.*?&)*key=([^&]+)/;
   const isMailto = link && link.startsWith("mailto:");
+  const isPayto = link?.startsWith('payto:');
   const mailtoMatches = isMailto ? link.match(mailtoRegex) : [];
   const keyLink = mailtoMatches ? decodeURIComponent(mailtoMatches[2]) : undefined;
   return (
@@ -88,8 +89,8 @@ export const ListItem = ({
         ) : (
         <a
           href={link}
-          target="_blank"
-          rel="noreferrer"
+          target={isPayto ? undefined : '_blank'}
+          rel={isPayto ? undefined : 'noreferrer'}
           className="flex justify-start py-2 px-1 items-center"
         >
           {value}
@@ -301,7 +302,7 @@ const DetailsCard = ({ profile, loading, social, github }: DetailsCardProps) => 
                   icon={<FaWallet />}
                   title="PayTo"
                   value={`${paytoNetwork?.toUpperCase()}/${(paytoAddress?.substring(0,4)+'…'+paytoAddress?.slice(-4)).toUpperCase()}`}
-                  link={`https://payto.money/${social?.payto?.slice(5)}`}
+                  link={social.payto}
                 />
               )}
 							{social?.website && (
@@ -376,7 +377,7 @@ const DetailsCard = ({ profile, loading, social, github }: DetailsCardProps) => 
 								'linkedin', 'reddit', 'stackoverflow', 'threads', 'tiktok',
 								'wiki', 'twitter', 'youtube',
 							].some((key) => social?.[key])) && (
-								<h3 className="mt-4 mb-2 font-semibold">Socials</h3>
+								<h3 className="mt-4 mb-2 font-semibold">Social media</h3>
 							)}
               {social?.behance && (
                 <ListItem

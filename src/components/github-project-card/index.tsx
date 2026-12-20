@@ -205,7 +205,7 @@ const GithubProjectCard = ({
                       rel="noreferrer"
                       className="text-base-content text-sm opacity-50 hover:underline"
                     >
-                      {type === 'commits' ? 'Recent Commits' : 'See All'}
+                      {type === 'commits' ? 'Recent commits' : 'See all'}
                     </a>
                   )}
                 </div>

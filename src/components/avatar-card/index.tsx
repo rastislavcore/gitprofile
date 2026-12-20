@@ -4,6 +4,8 @@ import { Profile } from '../../interfaces/profile';
 import { skeleton } from '../../utils';
 import LazyImage from '../lazy-image';
 import { FaCheckCircle } from 'react-icons/fa';
+import { LuFileKey } from 'react-icons/lu';
+import type { SanitizedDonation } from '../../interfaces/sanitized-config';
 
 interface AvatarCardProps {
   profile: Profile | null;
@@ -11,6 +13,7 @@ interface AvatarCardProps {
   avatarRing: boolean;
   resumeFileUrl?: string;
   publicKey?: string;
+  booster?: SanitizedDonation['booster'];
 }
 
 const formatBio = (bio: string): React.ReactNode => {
@@ -106,7 +109,20 @@ const AvatarCard = ({
   avatarRing,
   resumeFileUrl,
   publicKey,
+  booster,
 }: AvatarCardProps) => {
+  const boosterUrl = booster &&
+    `https://coreport.net/link?${new URLSearchParams({
+      currency: booster.currencies,
+      id: booster.coreid,
+      type: 'booster',
+      amount: '2',
+      settle: 'usdx',
+      name: booster.name || profile?.name || 'Support',
+      desc: booster.description || 'Donation',
+      blo: '1',
+    })}`;
+
   return (
     <div className="card shadow-lg bg-base-100">
       <div className="grid place-items-center py-8">
@@ -158,7 +174,7 @@ const AvatarCard = ({
             )}
           </div>
         </div>
-        <div className="flex flex-row gap-x-1 items-center mt-6">
+        <div className="flex flex-wrap justify-center gap-2 items-center mt-6 px-4">
           {resumeFileUrl &&
             (loading ? (
               <div>
@@ -172,7 +188,7 @@ const AvatarCard = ({
                 download
                 rel="noreferrer"
               >
-                Download Resume
+                Download resume
               </a>
             ))}
           {publicKey &&
@@ -185,11 +201,28 @@ const AvatarCard = ({
                 href={publicKey}
 					type="application/pgp-keys"
                 target="_blank"
-                className="btn btn-outline btn-sm text-xs rounded-lg"
+                className="btn public-key-button"
                 download
                 rel="noreferrer"
               >
-                Download Public key
+                <LuFileKey aria-hidden="true" size={20} className="shrink-0" />
+                <span>Public key</span>
+              </a>
+            ))}
+          {boosterUrl &&
+            (loading ? (
+              <div>{skeleton({ widthCls: 'w-40', heightCls: 'h-10' })}</div>
+            ) : (
+              <a
+                href={boosterUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2.5 rounded-full no-underline py-1.5 ps-1.5 pe-5 text-base font-semibold shadow-md transition-colors bg-blue-600 text-white hover:bg-blue-700 dark:bg-blue-500 dark:text-white dark:hover:bg-blue-400 box-border"
+              >
+                <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-sky-100 p-1 ring-1 ring-blue-200/80 dark:bg-sky-200 dark:ring-blue-300/60">
+                  <img src="https://corecdn.info/mark/48/coreport.svg" alt="" width="20" height="20" className="block h-5 w-5" />
+                </span>
+                <span className="isolate text-start">Boost · US$2.00</span>
               </a>
             ))}
         </div>

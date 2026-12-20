@@ -129,6 +129,12 @@ export interface SanitizedDonation {
   misskeyUserId: string;
   /** Misskey iframe: force light/dark or follow browser (`auto`). */
   embedColorScheme: 'auto' | 'light' | 'dark';
+  booster?: {
+    coreid: string;
+    currencies: string;
+    name?: string;
+    description?: string;
+  };
 }
 
 export interface SanitizedBlog {
@@ -189,5 +195,12 @@ export interface Config {
   footer?: string;
   enablePWA?: boolean;
   githubGraph?: boolean;
-  donation?: Partial<SanitizedDonation>;
+  donation?: Partial<Omit<SanitizedDonation, 'booster'>> & {
+    booster?: {
+      coreid: string;
+      currencies?: string | string[];
+      name?: string;
+      description?: string;
+    };
+  };
 }

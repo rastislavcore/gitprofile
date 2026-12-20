@@ -294,6 +294,14 @@ interface GoogleAnalytics {
 }
 
 interface Donation {
+  /** Show a CorePort booster button when coreid is valid. */
+  booster?: {
+    coreid: string;
+    /** Comma-separated currencies or a list; defaults to usd. */
+    currencies?: string | string[];
+    name?: string;
+    description?: string;
+  };
   /**
    * Donation card embed: GitHub Sponsors, Misskey timeline (host from `social.fediverse`), or hidden
    */

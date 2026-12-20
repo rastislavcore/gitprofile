@@ -193,6 +193,22 @@ export const getSanitizedConfig = (
       enablePWA: config?.enablePWA ?? true,
       githubGraph: config?.githubGraph ?? false,
       donation: {
+        booster: (() => {
+          const booster = config.donation?.booster;
+          const coreid = booster?.coreid?.trim().toUpperCase();
+          if (!booster || !coreid || !/^CB[0-9]{2}[A-F0-9]{40}$/.test(coreid)) return undefined;
+          const currencies = (Array.isArray(booster.currencies)
+            ? booster.currencies
+            : booster.currencies?.split(',') ?? ['usd'])
+            .map((currency) => currency.trim().toLowerCase())
+            .filter((currency) => /^[a-z0-9]{3,8}$/.test(currency));
+          return {
+            coreid,
+            currencies: currencies.length ? currencies.join(',') : 'usd',
+            name: booster.name?.trim() || undefined,
+            description: booster.description?.trim() || undefined,
+          };
+        })(),
         embed: (() => {
           const explicit = config.donation?.embed;
           if (

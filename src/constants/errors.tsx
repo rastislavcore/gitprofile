@@ -8,10 +8,10 @@ export interface CustomError {
 
 export const INVALID_CONFIG_ERROR: CustomError = {
   status: 500,
-  title: 'Invalid Config!',
+  title: 'Invalid configuration',
   subTitle: (
     <p>
-      Please provide correct config in <code>gitprofile.config.ts</code>.
+      Please provide a valid configuration in <code>gitprofile.config.ts</code>.
     </p>
   ),
 };
@@ -19,10 +19,10 @@ export const INVALID_CONFIG_ERROR: CustomError = {
 export const setTooManyRequestError = (resetTime: string): CustomError => {
   return {
     status: 429,
-    title: 'Too Many Requests!',
+    title: 'Too many requests',
     subTitle: (
       <p>
-        Oh no, you hit the{' '}
+        The GitHub API{' '}
         <a
           href="https://developer.github.com/v3/rate_limit/"
           target="_blank"
@@ -31,7 +31,7 @@ export const setTooManyRequestError = (resetTime: string): CustomError => {
         >
           rate limit
         </a>
-        ! Try again later{` ${resetTime}`}.
+        {' '}has been reached. Please try again {resetTime || 'later'}.
       </p>
     ),
   };
@@ -39,10 +39,10 @@ export const setTooManyRequestError = (resetTime: string): CustomError => {
 
 export const INVALID_GITHUB_USERNAME_ERROR: CustomError = {
   status: 404,
-  title: 'Invalid GitHub Username!',
+  title: 'Invalid GitHub username',
   subTitle: (
     <p>
-      Please provide correct github username in{' '}
+      Please provide a valid GitHub username in{' '}
       <code>gitprofile.config.ts</code>.
     </p>
   ),
