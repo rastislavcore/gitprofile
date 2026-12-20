@@ -12,6 +12,12 @@ const CONFIG = {
     misskeyUserId: '9ram8rq2axwj0001',
     /** Misskey iframe only: `light`, `dark`, or `auto` (browser may pick). */
     embedColorScheme: 'light' as const,
+    booster: {
+      coreid: 'CB69082B2C09F1835583DE35AADEEF70C4E1350AB04B',
+      currencies: 'usd,eur,jpy,xcb,ctn,csk',
+      name: 'Rastislav ₡ore',
+      description: 'Donation',
+    },
   },
   /**
    * If you are deploying to https://<USERNAME>.github.io/, for example your repository is at https://github.com/arifszn/arifszn.github.io, set base to '/'.
@@ -22,7 +28,7 @@ const CONFIG = {
   projects: {
     github: {
       display: true, // Display GitHub projects?
-      header: 'GitHub Public Commits',
+      header: 'Public GitHub commits',
       mode: 'automatic', // Mode can be: 'automatic' or 'manual'
       automatic: {
         type: 'commits', // 'commits' will display user's commit, 'projects' will display projects by user.
@@ -46,8 +52,8 @@ const CONFIG = {
   },
   seo: {
     title: 'Rastislav ₡ore — Contacts, Portfolio & Blog',
-    rssURL: 'https://vasicka.eu/rss.xml',
-    description: 'Portfolio of Rastislav ₡ore. Blockchain Engineer, Software Developer, and Open Source Contributor.',
+    rssURL: '',
+    description: 'Rastislav ₡ore is a blockchain engineer, software developer, and open-source contributor.',
     imageURL: '',
     githubId: '537310', // GitHub user id. To get your id, visit https://api.github.com/users/<username>
     payto: {
@@ -58,7 +64,7 @@ const CONFIG = {
 	social: {
 		// Profile details
 		coreid: '', // visit https://corepass.net/ to create your Core ID
-		payto: 'payto://xcb/CB69082B2C09F1835583DE35AADEEF70C4E1350AB04B?rc=m&donate=1&org=vasicka.eu&item=green+circles+%F0%9F%9F%A2&color-b=37c848', // visit https://payto.money/ to generate your payto link
+		payto: 'payto://xcb/CB69082B2C09F1835583DE35AADEEF70C4E1350AB04B?org=vasicka.eu&color-b=37c848', // visit https://payto.money/ to generate your payto link
 		website: 'https://nest.owasp.org/members/rastislavcore',
 
 		// Contacts

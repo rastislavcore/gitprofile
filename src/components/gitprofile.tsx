@@ -243,6 +243,7 @@ const GitProfile = ({ config }: { config: Config }) => {
                     avatarRing={sanitizedConfig.themeConfig.displayAvatarRing}
                     resumeFileUrl={sanitizedConfig.resume.fileUrl}
                     publicKey={sanitizedConfig.publicKey.fileUrl}
+                    booster={sanitizedConfig.donation.booster}
                   />
                   <DetailsCard
                     profile={profile}
@@ -292,7 +293,6 @@ const GitProfile = ({ config }: { config: Config }) => {
                         }
                         loading={loading}
                         username={sanitizedConfig.github.username}
-                        payto={sanitizedConfig.social.payto}
                         fediverseHost={getFediverseServer(
                           sanitizedConfig.social.fediverse,
                         )}
